@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Família Rocha</title>
+<link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="icon192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1d5fd0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Família Rocha"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#eaf2fc;--card:#fff;--ink:#0f2440;--mut:#566b88;--line:#cfdcee;--pitch:#1d5fd0;--tick:#e8731a;--mig:#2b6cb0;--ines:#b83280;--amb:#0f766e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1a2e;--card:#122641;--ink:#e6eefb;--mut:#93a8c4;--line:#243a5a;--pitch:#3b7be0;--tick:#f09040;--mig:#6aa6e8;--ines:#e47ab8;--amb:#3fc0b0}}
+:root[data-theme=dark]{--bg:#0b1a2e;--card:#122641;--ink:#e6eefb;--mut:#93a8c4;--line:#243a5a;--pitch:#3b7be0;--tick:#f09040;--mig:#6aa6e8;--ines:#e47ab8;--amb:#3fc0b0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Bricolage Grotesque",system-ui,sans-serif;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:14px 18px 4px;max-width:760px;margin:auto}
+h1{font-size:26px;font-weight:800;margin:0;letter-spacing:-.02em}
+h2{font-size:18px;font-weight:800;margin:22px 0 8px}
+main{max-width:760px;margin:auto;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:14px}.done{text-decoration:line-through;opacity:.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pitch);outline-offset:1px}
+.pri{background:var(--pitch);border-color:var(--pitch);color:#fff;font-weight:600}
+.dng{color:#c0392b}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+.chip{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;color:#fff;white-space:nowrap}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;z-index:20;max-width:732px;margin:8px 14px 4px}@media (min-width:760px){nav{margin:8px auto 4px}}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:10px 2px;font-size:12px;color:var(--mut)}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--pitch);font-weight:800}
+.ticket{background:var(--pitch);color:#fff;border-radius:16px;padding:16px;position:relative;margin:10px 0}
+.ticket::after{content:"";position:absolute;left:14px;right:14px;top:52px;border-top:2px dashed rgba(255,255,255,.4)}
+.ticket .big{font-size:24px;font-weight:800;margin-top:22px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grid .d{min-height:86px;border-radius:8px;background:var(--card);border:1px solid var(--line);padding:3px 2px;font-size:13px;cursor:pointer;overflow:hidden}.pl{display:block;font-size:10px;line-height:15px;height:15px;border-radius:4px;color:#fff;padding:0 3px;margin-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}.mo{font-size:10px;color:var(--mut)}
+.grid .d.t{border-color:var(--pitch);font-weight:800}.grid .d.s{background:var(--line)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin:1px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:30}
+#sheet.on{display:flex}
+#sheet form{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#sug button{display:block;width:100%;text-align:left;border-radius:0;border-width:0 0 1px}
+#ban{background:var(--tick);color:#fff;padding:6px 12px;font-size:13px;text-align:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;display:none;z-index:40}
+.cc{display:flex;gap:12px;align-items:center;text-align:left;width:100%}.cc img{width:120px;border-radius:6px;border:1px solid var(--line);flex:none}
+</style></head><body>
+<div id="ban" hidden>Sem sincronização: os dados ficam só neste telemóvel. Configura o Firebase (config.js) para partilhar com a Inês.</div>
+<header class="row"><img src="icon192.png" alt="" width="40" height="40" style="border-radius:10px"><h1 id="ttl">Família Rocha</h1></header>
+<nav id="nav"></nav>
+<main id="v"></main>
+<div id="sheet"><form id="f"></form></div><div id="toast"></div>
+<script src="config.js"></script>
+<script>
+const P=["Abacate 🥑", "Abobora", "Abóbora manteiga", "Abrilhantador", "Acendalhas", "Açúcar", "Água", "Agua com gas", "Álcool", "Alface", "Alface icebergue bolbo", "Alface pacote jantar", "Alface para mim", "Alheira", "Alheiras", "Alho em po", "Alho frances", "Alhos", "Almôndegas", "Alumínio Alumínio", "Amaciador", "Amaciador rosa 🩷", "Amaciador roupa", "Ambientador", "Amêijoas", "Amêndoas", "Amendoim", "Areia", "Arroz basmati", "Arroz risotto", "Atum", "Atum natural", "Aveia tostada", "Azeite", "Azeite garrafao", "Azeite spray", "Azeitonas", "Bacalhau", "Bacalhau desfiado", "Bacon", "Bananas", "Banha", "Barritas", "Barritas p", "Barritas proteicas", "Base pizza", "Batata frita", "Batata frita palito", "Batata palha", "Batatas", "Batatas conserva", "Batatas cozidas", "Batatas frasco", "Batatas fritas", "Batatas fritas congeladas", "Bechamel", "Bifana", "Bife frango", "Bifes de frango", "Bifes de peru", "Bifinhos de peru", "Bolacha belga", "Bolacha maria", "Bolachas Lourenço", "Bolachinhas Lou Mercadona", "Bolo", "Bolo de aniversário", "Brie", "Broculos", "Café", "Café em pó", "Café sogros", "Cafe solúvel", "Cafes", "Camarao", "Carne", "Carne assada", "Carne peru guisar", "Carne picada", "Carne picada 2", "Carvão", "Castanhas", "Cavala", "Cebola", "Cebola boa", "Cebola branca", "Cebolas", "Cenoura palitos", "Cenouras", "Cenouras palitos", "Cereais estrelitas", "Cereais Inês", "Cereais miguel", "Cerveja", "Chá fresco", "Chá preto", "Champô Lourenço", "Cheirinhos casa", "Cheirinhos roupa", "Chia", "Chocolate em pó", "Chouricao", "Chouriço", "Chupa chupa", "Cidra", "Claras", "Coca-cola", "Coentros", "Cogumelos", "Cogumelos frescos", "Combinado de sementes", "Comida chester humida", "Comida chester seca", "Comida humida Chester", "Comida seca chester salmão", "Courgette", "Couve coração", "Coxas de frango", "Creme balsâmico", "Creme barral", "Creme facial", "Croquetes forno", "Curgete", "Descafeinado", "Desengordurante", "Desinfectante multiusos", "Desodorizante ines", "Detergente chao", "Detergente loiça", "Detergente máquina loiça", "Detergente roupa", "Detergentes mãe", "Doce", "Escova dentes Lourenço", "Escovilhao", "Esfregão loiça", "Espargos", "Esparguete", "Esparregado", "Espinafres", "Esponja", "Estrelitas", "Farinha com fermento", "Farinha de aveia", "Farinha sem fermento", "Farinheira", "Febras", "Feijao frade", "Fermento padeiro", "Fiambre", "Fiambre cubos", "Figos", "Filadélfia light", "Filhoses", "Frango", "Fruta", "Frutinhas", "Frutos secos", "Garrafão água", "Garrafas de água", "Gel duche", "Gel duche Lourenço", "Gelado sobremesa domingo", "Gelatina incolor", "Gelatina individuais", "Gelatina Light", "Granola", "Grão", "Grelos", "Guacamole", "Guardanapos", "Hambúrguer", "Hortelã", "Ice tea", "Iogurte bifidus", "Iogurte grego", "Iogurte liquido", "Iogurte magro morango", "Iogurte Miguel", "Iogurte proteico", "Iogurtes líquidos", "Isqueiros", "Kefir", "Kefir coco", "Kefir normal", "Laranjas", "Latinhas cheche", "Lava máquina louça", "Legumes", "Legumes sopa", "Leite", "Leite com chocolate", "Leite condensado", "Leite em pó", "Leite normal", "Leites pequenos", "Leitinhos", "Lenço papel", "Lentilhas", "Limoes", "Limpa fornos", "Liquido lentes", "Lixívia", "Lombos pescada", "Maçãs", "Maionese", "Manteiga", "Manteiga líquida", "Manteiga magra", "Margarina", "Martini", "Mascara cabelo Inês mercadona", "Massa", "Massa folhada", "Massa pimentão", "Massa pizza", "Massas", "Mel", "Melancia", "Melão", "Mirtilos", "Moelas", "Molas", "Molha de soja", "Molho massa", "Mostarda", "Muesli", "Nabiças", "Nachos", "Natas soja", "Nectarinas", "Noodles", "Noodles camarão", "Noodles frango", "Nozes", "Óleo", "Ovo cozido", "Ovos", "Pacotes de açúcar", "Paes Lourenço", "Pãezinhos", "Pão", "Pão cachorro", "Pão de forma", "Pão de hambúrguer", "Pão fatiado", "Pão hambúrguer", "Pão Inês", "Pao ralado", "Pão sementes", "Papel alumínio", "Papel higiénico", "Papel vegetal", "Passas", "Pasta de dentes", "Pasta de dentes Lourenço", "Pastéis de pato", "Pastilhas", "Pastilhas máquina", "Patê", "Peixe", "Peixe congelado", "Película aderente", "Peperoni", "Pepino", "Pêra", "Perna de perú", "Pernas de frango", "Perú", "Pescada congelada", "Pêssegos", "Philadelfia", "Philadelphia", "Pickles", "Pilhas", "Pimento", "Pimentos", "Pimentos lata", "Pipocas", "Pizza", "Placas lasanha", "Polpa de tomate pacote", "Presunto", "Presunto com pouca gordura", "Protetor solar bisnaga", "Pudins", "Pulseiras", "Puré", "Queijo", "Queijo camanbert", "Queijo fatiado", "Queijo fatiado light", "Queijo fera", "Queijo hambúrguer", "Queijo mesa", "Queijo mozarella light ralado", "Queijo ralado", "Queques", "Rabanetes", "Rebuçados", "Recarga bolinhas", "Refrigerante", "Requeijao", "Resguardos", "Rolo cozinha", "Rolo de carne", "Sacos de lixo 100l", "Sacos do lixo", "Sacos lixo 10L", "Sal", "Sal comida", "Sal grosso", "Sal máquina", "Salada", "Salchichas lata", "Salgados", "Salmão", "Salmão fumado", "Salmão lata Lidl", "Salsichas", "Salsichas cachorro", "Salsichas frescas", "Sardinha enlatada", "Sementes", "Sementes de abóbora", "Sementes de sésamo", "Sementes girassol", "Shampoo ines", "Sobremesa", "Sumo", "Sumo de limão", "Sumo lima", "Sumo limão", "Sumos", "Sumos pequenos", "Swiffer", "Tangerinas", "Tempero alho", "Tempero carne", "Tempero frango", "Tira gorduras", "Toalhitas", "Toalhitas desmaquilhantes", "Tomate", "Tomate cherry", "Tomate frito", "Tostas", "Uvas", "Vegetais", "Velas", "Vinagre limpeza", "Vinho branco", "Vinho comida", "Vinho do Porto", "Wraps"];
+const TIPOS=[["Alerta BA6","#d6342c"],["Folga Miguel","#1f9d55"],["GLSMED","#2b6cb0"],["Destacamento Porto Santo","#e8731a"],["Outro","#667"]];
+const PES={Miguel:"var(--mig)",Inês:"var(--ines)",Ambos:"var(--amb)",Lourenço:"var(--amb)"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S={compras:[],tarefas:[],eventos:[],jogos:[],cartoes:[]};
+const SEED=()=>({"eventos": [{"id": "e1", "tipo": "Alerta BA6", "titulo": "Alerta BA6", "data": "2026-12-12", "fim": "2026-12-13", "local": "BA6"}, {"id": "e2", "tipo": "Alerta BA6", "titulo": "Alerta BA6", "data": "2026-12-22"}, {"id": "e3", "tipo": "Alerta BA6", "titulo": "Alerta BA6", "data": "2026-12-25", "local": "BA6"}, {"id": "e4", "tipo": "Folga Miguel", "titulo": "Folga Miguel", "data": "2026-12-15"}, {"id": "e5", "tipo": "Folga Miguel", "titulo": "Folga Miguel", "data": "2026-12-17"}, {"id": "e6", "tipo": "Folga Miguel", "titulo": "Folga Miguel", "data": "2026-12-26", "fim": "2027-01-03"}, {"id": "e7", "tipo": "Outro", "titulo": "Curso Lumiar", "data": "2027-01-27", "fim": "2027-01-28", "local": "HFAR"}, {"id": "e8", "tipo": "Outro", "titulo": "Almoço Andreia", "data": "2026-12-19"}], "compras": [{"id": "c1", "nome": "Farinha sem fermento", "qtd": 2, "ok": false}, {"id": "c2", "nome": "Areia", "qtd": 1, "ok": false}, {"id": "c3", "nome": "Bananas", "qtd": 4, "ok": false}, {"id": "c4", "nome": "Laranjas", "qtd": 1, "ok": false}, {"id": "c5", "nome": "Azeite", "qtd": 1, "ok": false}, {"id": "c6", "nome": "Barritas proteicas", "qtd": 4, "ok": false}, {"id": "c7", "nome": "Chá preto", "qtd": 1, "ok": false}]});
+let db=null,tab="inicio",cal=new Date(),sel=null;
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>iso(new Date());
+const fmt=s=>s?new Date(s+"T12:00").toLocaleDateString("pt-PT",{weekday:"short",day:"numeric",month:"short"}):"";
+const uid=()=>Math.random().toString(36).slice(2,10);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const chip=(n)=>`<span class="chip" style="background:${PES[n]||"#667"}">${esc(n)}</span>`;
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2500)}
+function put(c,o){o.id=o.id||uid();const i=S[c].findIndex(x=>x.id==o.id);i<0?S[c].push(o):S[c][i]=o;render();if(!db)loc();else db.collection(c).doc(o.id).set(o).catch(()=>toast("Sem permissão para guardar. Pede acesso de editor."))}
+function del(c,id){S[c]=S[c].filter(x=>x.id!=id);render();if(!db)loc();else db.collection(c).doc(id).delete().catch(()=>toast("Sem permissão para apagar."))}
+function form(title,fields,o,cb,rm){
+ o=o||{};$("#f").innerHTML=`<h2 style="margin-top:0">${esc(title)}</h2>`+fields.map(([k,l,t,opt])=>{const v=o[k]!=null?o[k]:(t=="select"?opt[0]:"");
+ const i=t=="select"?`<select name="${k}">${opt.map(x=>`<option ${x==v?"selected":""}>${esc(x)}</option>`).join("")}</select>`:t=="area"?`<textarea name="${k}" rows="2">${esc(v)}</textarea>`:`<input name="${k}" type="${t}" value="${esc(v)}" >`;
+ return `<label>${l}</label>${i}`}).join("")+`<div class="row" style="margin-top:16px"><button type="button" data-a="close">Cancelar</button>${rm?`<button type="button" class="dng" data-a="rm">Apagar</button>`:""}<span class="sp"></span><button class="pri">Guardar</button></div>`;
+ $("#sheet").classList.add("on");
+ $("#f").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData($("#f")));cb({...o,...d});$("#sheet").classList.remove("on")};
+ $("#f").querySelector("[data-a=rm]")?.addEventListener("click",()=>{rm();$("#sheet").classList.remove("on")})}
+const evForm=o=>form(o&&o.id?"Editar evento":"Novo evento",[["tipo","Tipo","select",TIPOS.map(t=>t[0])],["titulo","Nome do evento (para «Outro»)","text"],["data","Data","date"],["fim","Data fim (opcional)","date"],["hora","Hora","time"],["local","Local","text"]],o||{data:sel||today()},x=>{if(x.tipo=="Outro"&&!(x.titulo||"").trim())x.titulo="Evento";put("eventos",x)},o&&o.id?()=>del("eventos",o.id):null);
+const jgForm=o=>form(o&&o.id?"Editar jogo":"Novo jogo",[["tipo","Tipo","select",["Miguel","Inês","Lourenço"]],["data","Data","date"],["hora","Hora","time"],["equipa","Equipa / escalão","text"],["titulo","Adversário","text"],["local","Local","text"],["estado","Estado","select",["Agendado","Realizado","Adiado"]],["obs","Observações","area"]],o,x=>put("jogos",x),o&&o.id?()=>del("jogos",o.id):null);
+const tfForm=o=>form(o&&o.id?"Editar tarefa":"Nova tarefa",[["titulo","Tarefa","text"],["resp","Responsável","select",["Miguel","Inês"]],["prazo","Prazo (opcional)","date"],["rep","Repetir","select",["Não","Semanal"]]],o,x=>put("tarefas",x),o&&o.id?()=>del("tarefas",o.id):null);
+const tcol=t=>(TIPOS.find(x=>x[0]==t)||TIPOS[4])[1];
+const evOn=d=>S.eventos.filter(e=>e.data&&e.data<=d&&d<=(e.fim||e.data));
+const jgOn=d=>S.jogos.filter(j=>j.data==d);
+const jgNext=()=>S.jogos.filter(j=>j.estado!="Realizado"&&j.data>=today()).sort((a,b)=>(a.data+(a.hora||"")).localeCompare(b.data+(b.hora||"")));
+const jgCard=j=>`<div class="card row" data-a="jg" data-id="${j.id}" style="cursor:pointer"><div class="sp"><b>${esc(j.equipa||"Equipa")} vs ${esc(j.titulo||"?")}</b><div class="mut">${fmt(j.data)} ${esc(j.hora||"")} · ${esc(j.local||"")}</div></div><div>${chip(j.tipo||"Miguel")}<div class="mut" style="text-align:right">${j.estado=="Adiado"?"adiado":""}</div></div></div>`;
+const evCard=e=>`<div class="card row" data-a="ev" data-id="${e.id}" style="cursor:pointer"><span class="dot" style="background:${tcol(e.tipo)};width:12px;height:12px"></span><div class="sp"><b>${esc(e.titulo||e.tipo)}</b><div class="mut">${esc(e.tipo)} · ${fmt(e.data)}${e.fim&&e.fim!=e.data?" → "+fmt(e.fim):""} ${esc(e.hora||"")} ${esc(e.local||"")}</div></div></div>`;
+function inicio(){
+ const n=jgNext()[0],t=today(),w=iso(new Date(Date.now()+7*864e5));
+ const evs=S.eventos.filter(e=>e.data&&(e.fim||e.data)>=t&&e.data<=w).sort((a,b)=>a.data.localeCompare(b.data));
+ const cp=S.compras.filter(c=>!c.ok),tp=S.tarefas.filter(x=>!x.ok);
+ return (n?`<div class="ticket" data-a="go" data-t="stuart" style="cursor:pointer"><div>Próximo jogo · ${esc(n.tipo||"")}</div><div class="big">${esc(n.equipa||"")} vs ${esc(n.titulo||"?")}</div><div>${fmt(n.data)} ${esc(n.hora||"")} · ${esc(n.local||"")}</div></div>`:`<div class="card">Sem jogos marcados. <button data-a="go" data-t="stuart">Adicionar jogo</button></div>`)
+ +`<h2>Próximos 7 dias</h2>`+(evs.map(evCard).join("")||`<div class="card mut">Nada marcado.</div>`)
+ +`<h2>Por comprar (${cp.length})</h2><div class="card" data-a="go" data-t="compras" style="cursor:pointer">${cp.slice(0,6).map(c=>esc(c.nome)+" ×"+(c.qtd||1)).join(", ")||"Lista vazia"}${cp.length>6?" …":""}</div>`
+ +`<h2>Tarefas pendentes (${tp.length})</h2>`+(tp.map(x=>`<div class="card row"><span class="sp">${esc(x.titulo)}</span>${chip(x.resp)}</div>`).join("")||`<div class="card mut">Tudo feito.</div>`)}
+function comprasList(){
+ const a=S.compras.filter(c=>!c.ok).sort((x,y)=>x.nome.localeCompare(y.nome)),b=S.compras.filter(c=>c.ok);
+ const r=c=>`<div class="card row"><input type="checkbox" style="width:24px;height:24px" ${c.ok?"checked":""} data-a="tc" data-id="${c.id}" aria-label="Comprado"><span class="sp ${c.ok?"done":""}">${esc(c.nome)}</span>${c.ok?"":`<button data-a="m" data-id="${c.id}" aria-label="Menos">−</button>`}<b>${c.qtd||1}</b>${c.ok?"":`<button data-a="p" data-id="${c.id}" aria-label="Mais">+</button>`}<button data-a="dc" data-id="${c.id}" class="dng" aria-label="Remover">✕</button></div>`;
+ return a.map(r).join("")||`<div class="card mut">Lista vazia. Pesquisa um produto acima.</div>`}
+function compras(){return `<input id="q" placeholder="Pesquisar ou adicionar produto" autocomplete="off"><div id="sug" class="card" hidden></div><div id="clist">${comprasList()}</div>`+`<div id="cdone"></div>`}
+function cdone(){const b=S.compras.filter(c=>c.ok);return b.length?`<h2>Comprados (${b.length})</h2><button data-a="clr">Limpar comprados</button>`+b.map(c=>`<div class="card row"><input type="checkbox" style="width:24px;height:24px" checked data-a="tc" data-id="${c.id}"><span class="sp done">${esc(c.nome)}</span><button data-a="dc" data-id="${c.id}" class="dng">✕</button></div>`).join(""):""}
+function tarefas(){
+ const l=(ok)=>S.tarefas.filter(x=>!!x.ok==ok).sort((a,b)=>(a.prazo||"9").localeCompare(b.prazo||"9")).map(x=>`<div class="card row"><input type="checkbox" style="width:24px;height:24px" ${x.ok?"checked":""} data-a="tt" data-id="${x.id}" aria-label="Concluída"><div class="sp ${x.ok?"done":""}" data-a="tf" data-id="${x.id}" style="cursor:pointer">${esc(x.titulo)}<div class="mut">${x.prazo?fmt(x.prazo)+" ":""}${x.rep=="Semanal"?"· semanal":""}</div></div>${chip(x.resp)}</div>`).join("");
+ return `<button class="pri" data-a="nt">+ Nova tarefa</button><h2>Pendentes</h2>${l(false)||`<div class="card mut">Nenhuma tarefa pendente.</div>`}<h2>Concluídas</h2>${l(true)}`}
+function pills(s){const wd=new Date(s+"T12:00").getDay(),a=[...evOn(s).map(e=>({c:tcol(e.tipo),t:e.titulo||e.tipo,show:e.data==s||wd==1||s.endsWith("-01")})),...jgOn(s).map(j=>({c:"#6b46c1",t:j.titulo||"Jogo",show:1}))];
+ return a.slice(0,3).map(x=>`<span class="pl" style="background:${x.c}">${x.show?esc(x.t):"&nbsp;"}</span>`).join("")+(a.length>3?`<span class="mo">+${a.length-3}</span>`:"")}
+function calendario(){
+ const y=cal.getFullYear(),m=cal.getMonth(),f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let g="";
+ ["2ª","3ª","4ª","5ª","6ª","Sá","Do"].forEach(d=>g+=`<div class="mut">${d}</div>`);
+ for(let i=0;i<f;i++)g+="<div></div>";
+ for(let d=1;d<=n;d++){const s=iso(new Date(y,m,d));g+=`<div class="d ${s==today()?"t":""} ${s==sel?"s":""}" data-a="day" data-d="${s}">${d}${pills(s)}</div>`}
+ const day=sel?evOn(sel).map(evCard).join("")+jgOn(sel).map(jgCard).join(""):"";
+ return `<div class="row"><button data-a="pm">‹</button><b class="sp" style="text-align:center">${cal.toLocaleDateString("pt-PT",{month:"long",year:"numeric"})}</b><button data-a="nm">›</button></div><div class="grid" style="margin-top:8px">${g}</div><div class="row" style="margin-top:12px"><span class="mut sp">${sel?fmt(sel):"Escolhe um dia"}</span><button class="pri" data-a="ne">+ Evento</button></div>${day}`}
+function stuart(){const n=jgNext(),r=S.jogos.filter(j=>j.estado=="Realizado").sort((a,b)=>b.data.localeCompare(a.data));
+ return `<button class="pri" data-a="nj">+ Novo jogo</button><h2>Próximos</h2>${n.map(jgCard).join("")||`<div class="card mut">Sem jogos agendados.</div>`}<h2>Realizados</h2>${r.map(jgCard).join("")||`<div class="card mut">Ainda sem jogos realizados.</div>`}${cartoes()}`}
+function cartoes(){return `<h2>Cartões FPP</h2><button data-a="addcard">+ Adicionar cartão</button>`+S.cartoes.map(c=>`<button class="card cc" data-a="card" data-id="${c.id}"><img src="${c.img}" alt="Cartão FPP de ${esc(c.nome)}"><span><b>${esc(c.nome)}</b><br><span class="mut">${esc(c.cat)} · FPP ${esc(c.fpp)}</span></span></button>`).join("")}
+const TABS=[["inicio","🏠","Início"],["compras","🛒","Compras"],["tarefas","✅","Tarefas"],["cal","📅","Calendário"],["stuart","🏟️","Stuart"]];
+const VIEW={inicio,compras,tarefas,cal:calendario,stuart};
+$("#nav").innerHTML=TABS.map(t=>`<button data-a="go" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("");
+function render(){
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
+ if(tab=="compras"&&$("#q")){$("#clist").innerHTML=comprasList();$("#cdone").innerHTML=cdone();return}
+ $("#v").innerHTML=VIEW[tab]();if(tab=="compras")$("#cdone").innerHTML=cdone()}
+function sug(){const q=norm($("#q").value.trim()),s=$("#sug");if(!q){s.hidden=true;return}
+ const m=P.filter(p=>norm(p).includes(q)).slice(0,6);
+ s.innerHTML=m.map(p=>`<button type="button" data-a="add" data-n="${esc(p)}">${esc(p)}</button>`).join("")+`<button type="button" data-a="add" data-n="${esc($("#q").value.trim())}"><b>+ Adicionar "${esc($("#q").value.trim())}"</b></button>`;s.hidden=false}
+function addC(nome){const e=S.compras.find(c=>!c.ok&&norm(c.nome)==norm(nome));if(e){e.qtd=(e.qtd||1)+1;put("compras",e);toast("Já estava na lista: +1");}else put("compras",{nome,qtd:1,ok:false});$("#q").value="";$("#sug").hidden=true}
+document.addEventListener("input",e=>{if(e.target.id=="q")sug()});
+document.addEventListener("keydown",e=>{if(e.target.id=="q"&&e.key=="Enter"&&e.target.value.trim()){const b=$("#sug button");b&&addC(b.dataset.n)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id,f=(c)=>S[c].find(x=>x.id==id);
+ if(a=="go"){tab=b.dataset.t;$("#v").innerHTML="";render();scrollTo(0,0)}
+ else if(a=="close")$("#sheet").classList.remove("on");
+ else if(a=="add")addC(b.dataset.n);
+ else if(a=="tc"){const c=f("compras");c.ok=!c.ok;put("compras",c)}
+ else if(a=="m"){const c=f("compras");c.qtd=Math.max(1,(c.qtd||1)-1);put("compras",c)}
+ else if(a=="p"){const c=f("compras");c.qtd=(c.qtd||1)+1;put("compras",c)}
+ else if(a=="dc")del("compras",id);
+ else if(a=="clr")S.compras.filter(c=>c.ok).forEach(c=>del("compras",c.id));
+ else if(a=="nt")tfForm();
+ else if(a=="tf")tfForm(f("tarefas"));
+ else if(a=="tt"){const t=f("tarefas");t.ok=!t.ok;put("tarefas",t);if(t.ok&&t.rep=="Semanal"){const d=new Date((t.prazo||today())+"T12:00");d.setDate(d.getDate()+7);put("tarefas",{...t,id:uid(),ok:false,prazo:iso(d)})}}
+ else if(a=="pm"){cal.setMonth(cal.getMonth()-1);render()}
+ else if(a=="nm"){cal.setMonth(cal.getMonth()+1);render()}
+ else if(a=="day"){sel=b.dataset.d;render()}
+ else if(a=="ne")evForm();
+ else if(a=="ev")evForm(f("eventos"));
+ else if(a=="nj")jgForm({tipo:"Miguel",data:today(),estado:"Agendado"});
+ else if(a=="jg")jgForm(f("jogos"));
+ else if(a=="card"){const c=f("cartoes");$("#f").innerHTML=`<img style="width:100%;border-radius:10px" alt="Cartão ampliado" src="${c.img}"><div class="row" style="margin-top:12px"><button type="button" class="dng" data-a="dcard" data-id="${c.id}">Apagar</button><span class="sp"></span><button type="button" data-a="close">Fechar</button></div>`;$("#f").onsubmit=e=>e.preventDefault();$("#sheet").classList.add("on")}
+ else if(a=="dcard"){del("cartoes",id);$("#sheet").classList.remove("on")}
+ else if(a=="addcard"){const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=async()=>{const fl=i.files[0];if(!fl)return;const im=await createImageBitmap(fl),w=Math.min(900,im.width),cv=document.createElement("canvas");cv.width=w;cv.height=im.height*w/im.width;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);const img=cv.toDataURL("image/jpeg",.8);form("Novo cartão",[["nome","Nome","text"],["cat","Categoria","text"],["fpp","Núm. FPP","text"]],{},x=>put("cartoes",{...x,img}),null)};i.click()}});
+const loc=()=>{try{localStorage.setItem("fr",JSON.stringify(S))}catch(e){}};
+const ld=s=>new Promise((r,j)=>{const t=document.createElement("script");t.src=s;t.onload=r;t.onerror=j;document.head.appendChild(t)});
+render();
+(async()=>{const C=window.FR_CONFIG||{},F=C.firebase||{};
+ if(F.apiKey&&C.familia){try{const B="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+  for(const m of ["app","auth","firestore"])await ld(B+m+"-compat.js");
+  firebase.initializeApp(F);await firebase.auth().signInAnonymously();
+  const fs=firebase.firestore();fs.enablePersistence().catch(()=>{});
+  const base=fs.collection("familias").doc(C.familia);db={collection:c=>base.collection(c)}}catch(e){db=null}}
+ if(!db){try{const l=JSON.parse(localStorage.getItem("fr")||"null");Object.assign(S,l||SEED());if(!l)loc()}catch(e){}$("#ban").hidden=false;render();return}
+ for(const c in S)db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));render();
+  if(c=="eventos"&&s.empty&&!s.metadata.fromCache&&!localStorage.getItem("fr_seed_"+C.familia)){localStorage.setItem("fr_seed_"+C.familia,1);const sd=SEED();for(const k in sd)sd[k].forEach(o=>db.collection(k).doc(o.id).set(o))}},()=>{})})();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
