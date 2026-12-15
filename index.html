@@ -115,14 +115,7 @@ function calendario(){
 function stuart(){const n=jgNext(),r=S.jogos.filter(j=>j.estado=="Realizado").sort((a,b)=>b.data.localeCompare(a.data));
  return `<button class="pri" data-a="nj">+ Novo jogo</button><h2>Próximos</h2>${n.map(jgCard).join("")||`<div class="card mut">Sem jogos agendados.</div>`}<h2>Realizados</h2>${r.map(jgCard).join("")||`<div class="card mut">Ainda sem jogos realizados.</div>`}${cartoes()}`}
 function cartoes(){return `<h2>Cartões FPP</h2><button data-a="addcard">+ Adicionar cartão</button>`+S.cartoes.map(c=>`<button class="card cc" data-a="card" data-id="${c.id}"><img src="${c.img}" alt="Cartão FPP de ${esc(c.nome)}"><span><b>${esc(c.nome)}</b><br><span class="mut">${esc(c.cat)} · FPP ${esc(c.fpp)}</span></span></button>`).join("")}
-const TABS=[
-["inicio","🏠","Início"],
-["compras","🛒","Compras"],
-["tarefas","✅","Tarefas"],
-["cal","📅","Calendário"],
-["stuart","🏒","Stuart"]
-];
-
+const TABS=[["inicio","🏠","Início"],["compras","🛒","Compras"],["tarefas","✅","Tarefas"],["cal","📅","Calendário"],["stuart","🏟️","Stuart"]];
 const VIEW={inicio,compras,tarefas,cal:calendario,stuart};
 $("#nav").innerHTML=TABS.map(t=>`<button data-a="go" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("");
 function render(){
